@@ -31,6 +31,9 @@ export default defineConfig(async ({command, mode, isSsrBuild, isPreview}) => {
                 strategies: 'injectManifest',
                 srcDir: 'src',
                 filename: 'service-worker.ts',
+                injectManifest: {
+                    maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+                },
             })
         ],
         resolve: {
