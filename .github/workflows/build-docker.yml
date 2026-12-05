@@ -20,7 +20,7 @@ jobs:
             suffix: ""
             continue-on-error: false
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Get version number
         id: get_version
@@ -34,9 +34,9 @@ jobs:
           fi
 
       # Build Vue 3 frontend
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: yarn
           cache-dependency-path: vue3/yarn.lock
       - name: Install dependencies
@@ -88,5 +88,6 @@ jobs:
           platforms: ${{ matrix.platforms }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          no-cache: false # switch to disable caching especially when security updates need to be included
           cache-from: type=gha
           cache-to: type=gha,mode=max

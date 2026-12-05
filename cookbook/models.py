@@ -219,6 +219,8 @@ class MergeModelMixin:
 
 
 class PermissionModelMixin:
+    scoped_model = True
+
     @staticmethod
     def get_space_key():
         return ('space',)
@@ -569,6 +571,7 @@ class Household(models.Model, PermissionModelMixin):
     name = models.CharField(max_length=128)
 
     space = models.ForeignKey(Space, on_delete=models.CASCADE)
+    objects = ScopedManager(space='space')
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -861,7 +864,7 @@ class Food(ExportModelOperationsMixin('food'), TreeModel, PermissionModelMixin):
 
         # remove all inherited fields from food
         through = Food.inherit_fields.through
-        through.objects.all().delete()
+        through.objects.filter(food__space=space).all().delete()
 
         # food is going to inherit attributes
         if len(inherit) > 0:
@@ -1492,7 +1495,7 @@ class TelegramBot(models.Model, PermissionModelMixin):
 class CookLog(ExportModelOperationsMixin('cook_log'), models.Model, PermissionModelMixin):
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)
     rating = models.IntegerField(null=True, blank=True)
-    servings = models.IntegerField(null=True, blank=True)
+    servings = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
     comment = models.TextField(null=True, blank=True)
 
     created_by = models.ForeignKey(User, on_delete=models.CASCADE)

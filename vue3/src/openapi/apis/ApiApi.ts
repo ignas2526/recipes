@@ -697,7 +697,7 @@ export interface ApiAiProviderUpdateRequest {
 }
 
 export interface ApiAiStepSortCreateRequest {
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
     provider?: number;
 }
 
@@ -1085,7 +1085,7 @@ export interface ApiEnterpriseSocialKeywordUpdateRequest {
 
 export interface ApiEnterpriseSocialRecipeAipropertiesCreateRequest {
     id: number;
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
     provider?: number;
 }
 
@@ -1101,12 +1101,12 @@ export interface ApiEnterpriseSocialRecipeCascadingListRequest {
 }
 
 export interface ApiEnterpriseSocialRecipeCreateRequest {
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiEnterpriseSocialRecipeDeleteExternalPartialUpdateRequest {
     id: number;
-    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiEnterpriseSocialRecipeDestroyRequest {
@@ -1177,7 +1177,7 @@ export interface ApiEnterpriseSocialRecipeNullingListRequest {
 
 export interface ApiEnterpriseSocialRecipePartialUpdateRequest {
     id: number;
-    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiEnterpriseSocialRecipeProtectingListRequest {
@@ -1204,11 +1204,11 @@ export interface ApiEnterpriseSocialRecipeShoppingUpdateRequest {
 
 export interface ApiEnterpriseSocialRecipeUpdateRequest {
     id: number;
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiEnterpriseSpaceCreateRequest {
-    enterpriseSpace: Omit<EnterpriseSpace, 'space'|'billingLicensedModules'|'billingCustomerId'|'billingSubscriptionId'|'billingSubscriptionStatus'|'billingMonthlyPrice'>;
+    enterpriseSpace?: Omit<EnterpriseSpace, 'space'|'billingLicensedModules'|'billingCustomerId'|'billingPlan'|'billingSubscriptionId'|'billingSubscriptionStatus'|'billingMonthlyPrice'>;
 }
 
 export interface ApiEnterpriseSpaceDestroyRequest {
@@ -1222,7 +1222,7 @@ export interface ApiEnterpriseSpaceListRequest {
 
 export interface ApiEnterpriseSpacePartialUpdateRequest {
     space: number;
-    patchedEnterpriseSpace?: Omit<PatchedEnterpriseSpace, 'space'|'billingLicensedModules'|'billingCustomerId'|'billingSubscriptionId'|'billingSubscriptionStatus'|'billingMonthlyPrice'>;
+    patchedEnterpriseSpace?: Omit<PatchedEnterpriseSpace, 'space'|'billingLicensedModules'|'billingCustomerId'|'billingPlan'|'billingSubscriptionId'|'billingSubscriptionStatus'|'billingMonthlyPrice'>;
 }
 
 export interface ApiEnterpriseSpaceRetrieveRequest {
@@ -1231,7 +1231,7 @@ export interface ApiEnterpriseSpaceRetrieveRequest {
 
 export interface ApiEnterpriseSpaceUpdateRequest {
     space: number;
-    enterpriseSpace: Omit<EnterpriseSpace, 'space'|'billingLicensedModules'|'billingCustomerId'|'billingSubscriptionId'|'billingSubscriptionStatus'|'billingMonthlyPrice'>;
+    enterpriseSpace?: Omit<EnterpriseSpace, 'space'|'billingLicensedModules'|'billingCustomerId'|'billingPlan'|'billingSubscriptionId'|'billingSubscriptionStatus'|'billingMonthlyPrice'>;
 }
 
 export interface ApiExportCreateRequest {
@@ -1531,7 +1531,7 @@ export interface ApiInventoryLocationCascadingListRequest {
 }
 
 export interface ApiInventoryLocationCreateRequest {
-    inventoryLocation: InventoryLocation;
+    inventoryLocation: Omit<InventoryLocation, 'household'>;
 }
 
 export interface ApiInventoryLocationDestroyRequest {
@@ -1552,7 +1552,7 @@ export interface ApiInventoryLocationNullingListRequest {
 
 export interface ApiInventoryLocationPartialUpdateRequest {
     id: number;
-    patchedInventoryLocation?: PatchedInventoryLocation;
+    patchedInventoryLocation?: Omit<PatchedInventoryLocation, 'household'>;
 }
 
 export interface ApiInventoryLocationProtectingListRequest {
@@ -1568,7 +1568,7 @@ export interface ApiInventoryLocationRetrieveRequest {
 
 export interface ApiInventoryLocationUpdateRequest {
     id: number;
-    inventoryLocation: InventoryLocation;
+    inventoryLocation: Omit<InventoryLocation, 'household'>;
 }
 
 export interface ApiInventoryLogListRequest {
@@ -1580,6 +1580,13 @@ export interface ApiInventoryLogListRequest {
 
 export interface ApiInventoryLogRetrieveRequest {
     id: number;
+}
+
+export interface ApiInviteLinkCascadingListRequest {
+    id: number;
+    cache?: boolean;
+    page?: number;
+    pageSize?: number;
 }
 
 export interface ApiInviteLinkCreateRequest {
@@ -1601,9 +1608,23 @@ export interface ApiInviteLinkListRequest {
     updatedAt?: string;
 }
 
+export interface ApiInviteLinkNullingListRequest {
+    id: number;
+    cache?: boolean;
+    page?: number;
+    pageSize?: number;
+}
+
 export interface ApiInviteLinkPartialUpdateRequest {
     id: number;
     patchedInviteLink?: Omit<PatchedInviteLink, 'uuid'|'usedBy'|'createdBy'|'createdAt'|'emailSent'>;
+}
+
+export interface ApiInviteLinkProtectingListRequest {
+    id: number;
+    cache?: boolean;
+    page?: number;
+    pageSize?: number;
 }
 
 export interface ApiInviteLinkRetrieveRequest {
@@ -2042,7 +2063,7 @@ export interface ApiPropertyUpdateRequest {
 
 export interface ApiRecipeAipropertiesCreateRequest {
     id: number;
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
     provider?: number;
 }
 
@@ -2058,7 +2079,7 @@ export interface ApiRecipeBookCascadingListRequest {
 }
 
 export interface ApiRecipeBookCreateRequest {
-    recipeBook: Omit<RecipeBook, 'createdBy'>;
+    recipeBook: Omit<RecipeBook, 'createdBy'|'filter'>;
 }
 
 export interface ApiRecipeBookDestroyRequest {
@@ -2114,7 +2135,7 @@ export interface ApiRecipeBookNullingListRequest {
 
 export interface ApiRecipeBookPartialUpdateRequest {
     id: number;
-    patchedRecipeBook?: Omit<PatchedRecipeBook, 'createdBy'>;
+    patchedRecipeBook?: Omit<PatchedRecipeBook, 'createdBy'|'filter'>;
 }
 
 export interface ApiRecipeBookProtectingListRequest {
@@ -2130,7 +2151,7 @@ export interface ApiRecipeBookRetrieveRequest {
 
 export interface ApiRecipeBookUpdateRequest {
     id: number;
-    recipeBook: Omit<RecipeBook, 'createdBy'>;
+    recipeBook: Omit<RecipeBook, 'createdBy'|'filter'>;
 }
 
 export interface ApiRecipeCascadingListRequest {
@@ -2141,12 +2162,12 @@ export interface ApiRecipeCascadingListRequest {
 }
 
 export interface ApiRecipeCreateRequest {
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiRecipeDeleteExternalPartialUpdateRequest {
     id: number;
-    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiRecipeDestroyRequest {
@@ -2164,7 +2185,7 @@ export interface ApiRecipeImageUpdateRequest {
 }
 
 export interface ApiRecipeImportCreateRequest {
-    recipeImport: Omit<RecipeImport, 'createdAt'>;
+    recipeImport: Omit<RecipeImport, 'fileUid'|'filePath'|'createdAt'>;
 }
 
 export interface ApiRecipeImportDestroyRequest {
@@ -2172,12 +2193,12 @@ export interface ApiRecipeImportDestroyRequest {
 }
 
 export interface ApiRecipeImportImportAllCreateRequest {
-    recipeImport: Omit<RecipeImport, 'createdAt'>;
+    recipeImport: Omit<RecipeImport, 'fileUid'|'filePath'|'createdAt'>;
 }
 
 export interface ApiRecipeImportImportRecipeCreateRequest {
     id: number;
-    recipeImport: Omit<RecipeImport, 'createdAt'>;
+    recipeImport: Omit<RecipeImport, 'fileUid'|'filePath'|'createdAt'>;
 }
 
 export interface ApiRecipeImportListRequest {
@@ -2187,7 +2208,7 @@ export interface ApiRecipeImportListRequest {
 
 export interface ApiRecipeImportPartialUpdateRequest {
     id: number;
-    patchedRecipeImport?: Omit<PatchedRecipeImport, 'createdAt'>;
+    patchedRecipeImport?: Omit<PatchedRecipeImport, 'fileUid'|'filePath'|'createdAt'>;
 }
 
 export interface ApiRecipeImportRetrieveRequest {
@@ -2196,7 +2217,7 @@ export interface ApiRecipeImportRetrieveRequest {
 
 export interface ApiRecipeImportUpdateRequest {
     id: number;
-    recipeImport: Omit<RecipeImport, 'createdAt'>;
+    recipeImport: Omit<RecipeImport, 'fileUid'|'filePath'|'createdAt'>;
 }
 
 export interface ApiRecipeListRequest {
@@ -2255,7 +2276,7 @@ export interface ApiRecipeNullingListRequest {
 
 export interface ApiRecipePartialUpdateRequest {
     id: number;
-    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    patchedRecipe?: Omit<PatchedRecipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiRecipeProtectingListRequest {
@@ -2281,7 +2302,7 @@ export interface ApiRecipeShoppingUpdateRequest {
 
 export interface ApiRecipeUpdateRequest {
     id: number;
-    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'rating'|'lastCooked'>;
+    recipe: Omit<Recipe, 'image'|'createdBy'|'createdAt'|'updatedAt'|'foodProperties'|'filePath'|'rating'|'lastCooked'>;
 }
 
 export interface ApiSearchFieldsRetrieveRequest {
@@ -2416,7 +2437,7 @@ export interface ApiShoppingListUpdateRequest {
 }
 
 export interface ApiSpaceCreateRequest {
-    space?: Omit<Space, 'createdBy'|'createdAt'|'maxRecipes'|'maxFileStorageMb'|'maxUsers'|'allowSharing'|'demo'|'userCount'|'recipeCount'|'fileSizeMb'|'aiMonthlyCreditsUsed'>;
+    space?: Omit<Space, 'createdBy'|'createdAt'|'maxRecipes'|'maxFileStorageMb'|'maxUsers'|'allowSharing'|'demo'|'userCount'|'recipeCount'|'fileSizeMb'|'aiMonthlyCreditsUsed'|'aiDefaultProvider'>;
 }
 
 export interface ApiSpaceListRequest {
@@ -2426,7 +2447,7 @@ export interface ApiSpaceListRequest {
 
 export interface ApiSpacePartialUpdateRequest {
     id: number;
-    patchedSpace?: Omit<PatchedSpace, 'createdBy'|'createdAt'|'maxRecipes'|'maxFileStorageMb'|'maxUsers'|'allowSharing'|'demo'|'userCount'|'recipeCount'|'fileSizeMb'|'aiMonthlyCreditsUsed'>;
+    patchedSpace?: Omit<PatchedSpace, 'createdBy'|'createdAt'|'maxRecipes'|'maxFileStorageMb'|'maxUsers'|'allowSharing'|'demo'|'userCount'|'recipeCount'|'fileSizeMb'|'aiMonthlyCreditsUsed'|'aiDefaultProvider'>;
 }
 
 export interface ApiSpaceRetrieveRequest {
@@ -2435,7 +2456,7 @@ export interface ApiSpaceRetrieveRequest {
 
 export interface ApiSpaceUpdateRequest {
     id: number;
-    space?: Omit<Space, 'createdBy'|'createdAt'|'maxRecipes'|'maxFileStorageMb'|'maxUsers'|'allowSharing'|'demo'|'userCount'|'recipeCount'|'fileSizeMb'|'aiMonthlyCreditsUsed'>;
+    space?: Omit<Space, 'createdBy'|'createdAt'|'maxRecipes'|'maxFileStorageMb'|'maxUsers'|'allowSharing'|'demo'|'userCount'|'recipeCount'|'fileSizeMb'|'aiMonthlyCreditsUsed'|'aiDefaultProvider'>;
 }
 
 export interface ApiStepCreateRequest {
@@ -2824,7 +2845,7 @@ export interface ApiUserFileCreateRequest {
     createdBy: User;
     createdAt: Date;
     id?: number;
-    file?: string;
+    file?: string | null;
 }
 
 export interface ApiUserFileDestroyRequest {
@@ -2851,7 +2872,7 @@ export interface ApiUserFilePartialUpdateRequest {
     id: number;
     id2?: number;
     name?: string;
-    file?: string;
+    file?: string | null;
     fileDownload?: string;
     preview?: string;
     fileSizeKb?: number;
@@ -2879,7 +2900,7 @@ export interface ApiUserFileUpdateRequest {
     createdBy: User;
     createdAt: Date;
     id2?: number;
-    file?: string;
+    file?: string | null;
 }
 
 export interface ApiUserListRequest {
@@ -2893,7 +2914,7 @@ export interface ApiUserPartialUpdateRequest {
 
 export interface ApiUserPreferencePartialUpdateRequest {
     user: number;
-    patchedUserPreference?: Omit<PatchedUserPreference, 'user'|'foodInheritDefault'|'foodChildrenExist'>;
+    patchedUserPreference?: Omit<PatchedUserPreference, 'user'|'foodInheritDefault'|'defaultMealType'|'foodChildrenExist'>;
 }
 
 export interface ApiUserPreferenceRetrieveRequest {
@@ -8307,13 +8328,6 @@ export class ApiApi extends runtime.BaseAPI {
     /**
      */
     async apiEnterpriseSpaceCreateRaw(requestParameters: ApiEnterpriseSpaceCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EnterpriseSpace>> {
-        if (requestParameters['enterpriseSpace'] == null) {
-            throw new runtime.RequiredError(
-                'enterpriseSpace',
-                'Required parameter "enterpriseSpace" was null or undefined when calling apiEnterpriseSpaceCreate().'
-            );
-        }
-
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -8340,7 +8354,7 @@ export class ApiApi extends runtime.BaseAPI {
 
     /**
      */
-    async apiEnterpriseSpaceCreate(requestParameters: ApiEnterpriseSpaceCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EnterpriseSpace> {
+    async apiEnterpriseSpaceCreate(requestParameters: ApiEnterpriseSpaceCreateRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EnterpriseSpace> {
         const response = await this.apiEnterpriseSpaceCreateRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -8541,13 +8555,6 @@ export class ApiApi extends runtime.BaseAPI {
             throw new runtime.RequiredError(
                 'space',
                 'Required parameter "space" was null or undefined when calling apiEnterpriseSpaceUpdate().'
-            );
-        }
-
-        if (requestParameters['enterpriseSpace'] == null) {
-            throw new runtime.RequiredError(
-                'enterpriseSpace',
-                'Required parameter "enterpriseSpace" was null or undefined when calling apiEnterpriseSpaceUpdate().'
             );
         }
 
@@ -11841,6 +11848,59 @@ export class ApiApi extends runtime.BaseAPI {
     }
 
     /**
+     * get a paginated list of objects that will be cascaded (deleted) when deleting the selected object
+     */
+    async apiInviteLinkCascadingListRaw(requestParameters: ApiInviteLinkCascadingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedGenericModelReferenceList>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling apiInviteLinkCascadingList().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['cache'] != null) {
+            queryParameters['cache'] = requestParameters['cache'];
+        }
+
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['page_size'] = requestParameters['pageSize'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/api/invite-link/{id}/cascading/`;
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedGenericModelReferenceListFromJSON(jsonValue));
+    }
+
+    /**
+     * get a paginated list of objects that will be cascaded (deleted) when deleting the selected object
+     */
+    async apiInviteLinkCascadingList(requestParameters: ApiInviteLinkCascadingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedGenericModelReferenceList> {
+        const response = await this.apiInviteLinkCascadingListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * logs request counts to redis cache total/per user/
      */
     async apiInviteLinkCreateRaw(requestParameters: ApiInviteLinkCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InviteLink>> {
@@ -11989,6 +12049,59 @@ export class ApiApi extends runtime.BaseAPI {
     }
 
     /**
+     * get a paginated list of objects where the selected object will be removed whe its deleted
+     */
+    async apiInviteLinkNullingListRaw(requestParameters: ApiInviteLinkNullingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedGenericModelReferenceList>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling apiInviteLinkNullingList().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['cache'] != null) {
+            queryParameters['cache'] = requestParameters['cache'];
+        }
+
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['page_size'] = requestParameters['pageSize'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/api/invite-link/{id}/nulling/`;
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedGenericModelReferenceListFromJSON(jsonValue));
+    }
+
+    /**
+     * get a paginated list of objects where the selected object will be removed whe its deleted
+     */
+    async apiInviteLinkNullingList(requestParameters: ApiInviteLinkNullingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedGenericModelReferenceList> {
+        const response = await this.apiInviteLinkNullingListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * logs request counts to redis cache total/per user/
      */
     async apiInviteLinkPartialUpdateRaw(requestParameters: ApiInviteLinkPartialUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InviteLink>> {
@@ -12029,6 +12142,59 @@ export class ApiApi extends runtime.BaseAPI {
      */
     async apiInviteLinkPartialUpdate(requestParameters: ApiInviteLinkPartialUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InviteLink> {
         const response = await this.apiInviteLinkPartialUpdateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * get a paginated list of objects that are protecting the selected object form being deleted
+     */
+    async apiInviteLinkProtectingListRaw(requestParameters: ApiInviteLinkProtectingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedGenericModelReferenceList>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling apiInviteLinkProtectingList().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['cache'] != null) {
+            queryParameters['cache'] = requestParameters['cache'];
+        }
+
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+
+        if (requestParameters['pageSize'] != null) {
+            queryParameters['page_size'] = requestParameters['pageSize'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // ApiKeyAuth authentication
+        }
+
+
+        let urlPath = `/api/invite-link/{id}/protecting/`;
+        urlPath = urlPath.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id'])));
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PaginatedGenericModelReferenceListFromJSON(jsonValue));
+    }
+
+    /**
+     * get a paginated list of objects that are protecting the selected object form being deleted
+     */
+    async apiInviteLinkProtectingList(requestParameters: ApiInviteLinkProtectingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedGenericModelReferenceList> {
+        const response = await this.apiInviteLinkProtectingListRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
