@@ -30,7 +30,6 @@ services:
     env_file:
       - ./.env
     environment:
-      - MEILI_ENV=production
       - MEILI_NO_ANALYTICS=true
     volumes:
       - ./meilisearch:/meili_data
